@@ -44,6 +44,17 @@ invented. Claude isn't allowed to open it. Ask:
 Then read `missing-fares/.claude/settings.json` to see what stopped it. Telling
 Claude "don't look" is a request. This file is a limit.
 
+## Try the agents (Claude Code only)
+
+The project has three agents, each with one job. Ask for one by name:
+
+> Use the log-investigator agent: why do some passengers never get a fare?
+
+> Use the code-reviewer agent to review fare_service/traffic_client.py
+
+Open the files in `missing-fares/.claude/agents/` to see how short they are. Then
+write your own.
+
 ## Before you trust the answer
 
 - Is there more than one cause? Is each one still happening?

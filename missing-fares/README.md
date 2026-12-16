@@ -39,6 +39,17 @@ time (UTC+5). The log shipper can occasionally deliver the same line twice.
 
 Names, numbers and addresses in `data/private/` are invented.
 
+## Agents
+
+`.claude/agents/` has three agents for Claude Code. Each one is a short text file
+with one job and a list of tools it may use.
+
+| Agent | Job |
+|---|---|
+| `log-investigator` | Finds the causes in the logs and reports them with numbers |
+| `test-writer` | Writes a test that fails because of the bug |
+| `code-reviewer` | Reviews code. It can read, but not edit |
+
 ## Tests
 
     python3 -m unittest
