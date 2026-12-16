@@ -1,0 +1,10 @@
+Fictional ride-hailing company. All data was generated for a workshop.
+
+service_errors.csv  Warnings and errors from the fare service. Times are UTC.
+                    The log shipper can deliver the same line twice.
+alerts.csv          Monitoring alerts: the app showed no fare within 10 seconds.
+                    raised_at is Pakistan time (UTC+5). Other times are UTC.
+                    fare_sent_after_ms is blank if no fare was ever sent.
+releases.csv        Releases of the service. Times are UTC.
+
+Period: 2 to 11 March 2026 (UTC), 200,885 fare requests in total.

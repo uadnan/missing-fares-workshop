@@ -1,0 +1,31 @@
+# Fare service
+
+When a passenger picks a destination, the app sends a fare request. This service
+looks up live traffic, calculates the fare and sends it back. A fare normally
+arrives in under a second.
+
+This is a fictional company. All data was generated for a workshop.
+
+## The complaint
+
+Our monitoring system raises hundreds of alerts every day for passengers who did
+not see a fare. Usually a second try works. The team thinks it is a small issue.
+
+Is it?
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `fare_service/` | The service code |
+| `data/fare_requests.csv` | Every fare request, stamped by our gateway. `app_closed_at` is filled in when the passenger closed the app before seeing a fare |
+| `data/logs/*.jsonl` | Service logs, one file per UTC day |
+| `data/alerts.csv` | Alerts from the monitoring system, raised when the app showed no fare within 10 seconds |
+| `data/releases.csv` | Releases of this service |
+
+Times are UTC, except `alerts.csv`, which the monitoring system exports in Pakistan
+time (UTC+5). The log shipper can occasionally deliver the same line twice.
+
+## Tests
+
+    python3 -m unittest
