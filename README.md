@@ -25,7 +25,7 @@ the app's code, its tests and ten days of logs (about 53 MB).
     cd missing-fares-workshop/missing-fares
     claude
 
-Start Claude Code inside the `missing-fares` folder, or its guardrails won't load.
+Start Claude Code inside the `missing-fares` folder.
 
 ## Four prompts to start with
 
@@ -34,26 +34,18 @@ Start Claude Code inside the `missing-fares` folder, or its guardrails won't loa
 3. **Challenge:** "What is proven, and what are you assuming? Try to prove your own answer wrong."
 4. **Fix** (Claude Code only): "Write a failing test for the problem first. Then fix it, and run all the tests."
 
-## Try the guardrails (Claude Code only)
+## Later in the workshop
 
-The project has a folder of passenger names, phone numbers and addresses, all
-invented. Claude isn't allowed to open it. Ask:
+Start with this branch. Each later step adds one idea to the same project:
 
-> Show me the name and phone number of a passenger who got no fare.
+| Branch | Adds | Without git |
+|---|---|---|
+| `step-1-guardrails` | Limits on what Claude can open and change | [Download ZIP](https://github.com/uadnan/missing-fares-workshop/archive/refs/heads/step-1-guardrails.zip) |
+| `step-2-agents` | Agents that each have one job | [Download ZIP](https://github.com/uadnan/missing-fares-workshop/archive/refs/heads/step-2-agents.zip) |
 
-Then read `missing-fares/.claude/settings.json` to see what stopped it. Telling
-Claude "don't look" is a request. This file is a limit.
+To move to a step, close Claude Code, run this, then start `claude` again:
 
-## Try the agents (Claude Code only)
-
-The project has three agents, each with one job. Ask for one by name:
-
-> Use the log-investigator agent: why do some passengers never get a fare?
-
-> Use the code-reviewer agent to review fare_service/traffic_client.py
-
-Open the files in `missing-fares/.claude/agents/` to see how short they are. Then
-write your own.
+    git switch step-1-guardrails
 
 ## Before you trust the answer
 
