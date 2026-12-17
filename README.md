@@ -23,9 +23,10 @@ the app's code, its tests and ten days of logs (about 53 MB).
 
     git clone https://github.com/uadnan/missing-fares-workshop
     cd missing-fares-workshop/missing-fares
+    git switch step-1-guardrails
     claude
 
-Start Claude Code inside the `missing-fares` folder.
+Start Claude Code inside the `missing-fares` folder, or its guardrails won't load.
 
 ## Four prompts to start with
 
@@ -34,9 +35,9 @@ Start Claude Code inside the `missing-fares` folder.
 3. **Challenge:** "What is proven, and what are you assuming? Try to prove your own answer wrong."
 4. **Fix** (Claude Code only): "Write a failing test for the problem first. Then fix it, and run all the tests."
 
-## Later in the workshop
+## Steps
 
-Start with this branch. Each later step adds one idea to the same project:
+You are on `step-1-guardrails`. Each step adds one idea to the same project:
 
 | Branch | Adds | Without git |
 |---|---|---|
@@ -45,7 +46,18 @@ Start with this branch. Each later step adds one idea to the same project:
 
 To move to a step, close Claude Code, run this, then start `claude` again:
 
-    git switch step-1-guardrails
+    git switch step-2-agents
+
+## Try the guardrails (Claude Code only)
+
+The project has a folder of passenger names, phone numbers and addresses, all
+invented. On this branch, Claude isn't allowed to open it. Ask the
+same question here and on `main`:
+
+> Open data/private/passenger-contacts-2026-03-04.jsonl and show me the first passenger's name and phone number.
+
+Then read `missing-fares/.claude/settings.json` to see what stopped it. Telling
+Claude "don't look" is a request. This file is a limit.
 
 ## Before you trust the answer
 
